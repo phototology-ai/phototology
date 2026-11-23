@@ -54,7 +54,7 @@ describe('registerTools', () => {
     const toolSpy = jest.spyOn(server, 'registerTool');
     registerTools(server, 'pt_test_abc123');
 
-    expect(toolSpy).toHaveBeenCalledTimes(7);
+    expect(toolSpy).toHaveBeenCalledTimes(8);
     const names = toolSpy.mock.calls.map((c) => c[0]);
     expect(names).toEqual([
       'analyze_photo',
@@ -64,6 +64,7 @@ describe('registerTools', () => {
       'get_credits',
       'purchase_credits',
       'enrich_photo',
+      'find_duplicates',
     ]);
   });
 
@@ -82,6 +83,7 @@ describe('registerTools', () => {
       get_credits: 'Check credit balance',
       purchase_credits: 'Buy credits',
       enrich_photo: 'Write analysis into a copy of the photo',
+      find_duplicates: 'Find near-duplicate photos',
     });
   });
 
@@ -135,7 +137,7 @@ describe('tool description quality (Glama rubric floor — B2)', () => {
 
   it('every tool description clears the floor: length + cost + returns + a usage trigger', () => {
     const d = descriptions();
-    expect(Object.keys(d)).toHaveLength(7);
+    expect(Object.keys(d)).toHaveLength(8);
     for (const [name, desc] of Object.entries(d)) {
       // min-length floor — a one-liner cannot carry the 6 rubric elements
       expect(desc.length).toBeGreaterThanOrEqual(250);

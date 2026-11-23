@@ -7,6 +7,7 @@ import { registerLookupPhoto } from './lookup-photo';
 import { registerGetCredits } from './get-credits';
 import { registerPurchaseCredits } from './purchase-credits';
 import { registerEnrichPhoto } from './enrich-photo';
+import { registerFindDuplicates } from './find-duplicates';
 import { mcpToolEvent, type McpEventProperties, type PhoneHomeOptions } from '../phone-home';
 import { setKeyContext } from '../lib/key-status';
 
@@ -174,6 +175,7 @@ export function registerTools(server: McpServer, apiKey: string, userAgent?: str
   registerGetCredits(s, client);
   registerPurchaseCredits(s);
   registerEnrichPhoto(s, client);
+  registerFindDuplicates(s, client);
 
   return client;
 }

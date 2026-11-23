@@ -1,6 +1,6 @@
 {
   "name": "@phototology/mcp",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "mcpName": "com.phototology/mcp",
   "description": "Persistent memory for visual intelligence. MCP server for the Phototology registry: analyze photos with composable lenses, enrich files with EXIF/IPTC/XMP metadata, and look up cached results for free. Works with local files. Analyze once. Remember forever.",
   "license": "MIT",

@@ -786,3 +786,44 @@ export interface PhototologyClientConfig {
    */
   userAgent?: string;
 }
+
+// ── Near-duplicate grouping (DRAFT: POST /v2/duplicates) ─────────────
+
+/** Request for {@link PhototologyClient.findDuplicates}. */
+export interface FindDuplicatesRequest {
+  /** Image URLs. Compared with each other and with `imagesBase64`. */
+  images?: string[];
+  /** Base64 image bytes. */
+  imagesBase64?: string[];
+  /** Optional labels, one per image (URLs first, then base64), echoed in groups. Default: input index. */
+  ids?: string[];
+  /** Max differing pHash bits (0-20, default 10). */
+  pHashMaxDistance?: number;
+  /** Max differing dHash bits (0-20, default 10). */
+  dHashMaxDistance?: number;
+}
+
+/** A linked pair inside a duplicate group. Distances only, never hashes. */
+export interface DuplicatePair {
+  a: string;
+  b: string;
+  /** Byte-identical files. */
+  exact: boolean;
+  pHashDistance: number | null;
+  dHashDistance: number | null;
+}
+
+export interface DuplicateGroup {
+  /** Labels in input order. */
+  members: string[];
+  pairs: DuplicatePair[];
+}
+
+export interface FindDuplicatesResponse {
+  groups: DuplicateGroup[];
+  imagesProcessed: number;
+  /** Labels of images that could not be fetched or decoded. */
+  imagesFailed: string[];
+  thresholds: { pHashMaxDistance: number; dHashMaxDistance: number };
+  requestId: string;
+}

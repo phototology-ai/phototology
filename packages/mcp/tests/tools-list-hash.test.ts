@@ -52,6 +52,7 @@ describe('tools-list-hash.mjs', () => {
       'analyze_batch',
       'analyze_photo',
       'enrich_photo',
+      'find_duplicates',
       'get_credits',
       'list_lenses',
       'lookup_photo',

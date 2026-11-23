@@ -127,6 +127,8 @@ When `receipts` is empty on an analyze result, `warnings` names why (a fresh ana
 
 ## Local files
 
+> **Limit what the server can read.** Set `PHOTOTOLOGY_MCP_ALLOWED_DIRS` to the folders holding your photos, for example `PHOTOTOLOGY_MCP_ALLOWED_DIRS=/Users/me/Pictures` (several folders: separate with `:`, or `;` on Windows). The server then reads and writes only inside them, checked after symlinks are resolved. Unset means any local path the server's user can read. See [Environment variables](#environment-variables) and [Security model](#security-model).
+
 All three image-accepting tools (`analyze_photo`, `analyze_batch`, `lookup_photo`) accept three input modes. Pick whichever fits how the photo arrived:
 
 | Input field | When to use |

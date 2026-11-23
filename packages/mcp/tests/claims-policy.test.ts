@@ -123,7 +123,7 @@ describe('public claims policy', () => {
   test('captures every surface (seven tools, five skills, instructions, README, CHANGELOG)', () => {
     const keys = Object.keys(surfaces);
     expect(keys).toEqual(expect.arrayContaining(['README.md', 'CHANGELOG.md']));
-    expect(keys.filter((k) => k.startsWith('tool '))).toHaveLength(7);
+    expect(keys.filter((k) => k.startsWith('tool '))).toHaveLength(8);
     expect(keys.filter((k) => k.endsWith('SKILL.md')).length).toBeGreaterThanOrEqual(5);
     expect(surfaces['server instructions']).toMatch(/lookup_photo/);
     // The describe strings really are captured, not just the descriptions.

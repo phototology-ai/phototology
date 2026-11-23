@@ -48,6 +48,8 @@
     "dist/tools/enrich-photo.js",
     "dist/tools/errors.d.ts",
     "dist/tools/errors.js",
+    "dist/tools/find-duplicates.d.ts",
+    "dist/tools/find-duplicates.js",
     "dist/tools/get-credits.d.ts",
     "dist/tools/get-credits.js",
     "dist/tools/index.d.ts",

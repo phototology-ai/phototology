@@ -3,6 +3,11 @@
 ## Unreleased
 
 ### Added
+- **`client.findDuplicates()`** (draft, `POST /v2/duplicates`): groups near-duplicates among 2 to 200 images you send, compared with each other only. Returns groups and Hamming distances, never hashes. New types `FindDuplicatesRequest`, `FindDuplicatesResponse`, `DuplicateGroup`, `DuplicatePair`.
+
+## 2.1.0 (2026-10-29)
+
+### Added
 - **429 details on `RateLimitedError`.** `rateLimit?` (`{ scope, limit, windowSeconds, resetAt }`) and `upgrade?` (`{ hint, url }`) from the API's 429 body (new `ErrorRateLimit` and `ErrorUpgrade` types; `ErrorResponse.error` gains the optional `retryAfterSeconds`, `rateLimit` and `upgrade`). A request the client declines to send inside a known closed window carries the last 429's details too. `retryAfterSeconds` falls back to the body when the `Retry-After` header is missing.
 - **`CONCURRENCY_LIMIT_EXCEEDED` is a `RateLimitedError`** (its `code` stays `CONCURRENCY_LIMIT_EXCEEDED`), so code that catches rate limits catches it, with `retryAfterSeconds`. It does not hold back the client's later calls the way a window does. Code that branched on a plain `PhototologyError` with that code still sees the same `code`, `status` and `retryable`. `PlatformErrorCode` adds `'CONCURRENCY_LIMIT_EXCEEDED'`.
 - **`EstimatedDate` and `YearRange` types** describing `output.estimatedDate` from the `dating` lens: `yearRange?: { from, to }` (the estimate, inclusive), `year?` (single best year, kept for older clients; the range midpoint when the model gave only a range), `rangeLabel?` (e.g. `"c. 1975–1985"`), `decade?`, `confidence?`, `reasoning?`. `PhotoOutput` stays an open record, so nothing existing changes; cast to read it: `result.output.estimatedDate as EstimatedDate | undefined`. Results produced before the range existed have no `yearRange`.

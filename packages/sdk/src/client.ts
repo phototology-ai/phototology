@@ -9,6 +9,8 @@ import type {
   EnrichResponse,
   LookupRequest,
   LookupResponse,
+  FindDuplicatesRequest,
+  FindDuplicatesResponse,
   ModulesResponse,
   PhotoResponse,
   PhototologyClientConfig,
@@ -39,7 +41,7 @@ const MIN_REQUEST_BUDGET_MS = 1_000;
 // Bumped when a release needs to flip User-Agent reporting (see CHANGELOG).
 // Kept as a string literal rather than a package.json read so Node and edge
 // runtimes behave identically.
-const SDK_VERSION = '2.0.0';
+const SDK_VERSION = '2.1.0';
 const DEFAULT_USER_AGENT = `@phototology/sdk/${SDK_VERSION}`;
 const SHA256_HEX = /^[0-9a-fA-F]{64}$/;
 
@@ -158,6 +160,27 @@ export class PhototologyClient {
       preserveCredentials: request.preserveCredentials ?? true,
     });
     return safeJson<EnrichResponse>(response);
+  }
+
+  /**
+   * Group near-duplicate photos within one call (DRAFT endpoint).
+   *
+   * The images are compared with each other only, never with the registry
+   * or other accounts. Returns groups and Hamming distances; hashes are never
+   * returned or stored. No face matching.
+   *
+   * @param request - 2 to 200 images (`images` URLs and/or `imagesBase64`),
+   *   optional `ids` labels (one per image, URLs first), optional thresholds.
+   */
+  async findDuplicates(request: FindDuplicatesRequest): Promise<FindDuplicatesResponse> {
+    const response = await this.request('POST', '/v2/duplicates', {
+      images: request.images,
+      images_base64: request.imagesBase64,
+      ids: request.ids,
+      pHashMaxDistance: request.pHashMaxDistance,
+      dHashMaxDistance: request.dHashMaxDistance,
+    });
+    return safeJson<FindDuplicatesResponse>(response);
   }
 
   /**

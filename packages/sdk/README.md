@@ -413,6 +413,11 @@ import type {
   EnrichRequest,
   EnrichResponse,
   PhototologyClientConfig,
+  EstimatedDate,
+  YearRange,
+  DateSource,
+  InsuranceDescribeExtensions,
+  RecommendedAction,
 } from '@phototology/sdk';
 ```
 
@@ -423,6 +428,28 @@ if (result.outputSchema === 'photo') {
   // result is PhotoAnalyzeResponse
 }
 ```
+
+### Reading the dating result (2.1.0+)
+
+`output.estimatedDate` from the `dating` lens is typed by `EstimatedDate`. `PhotoOutput` stays an open record, so cast to read it:
+
+```typescript
+import type { EstimatedDate } from '@phototology/sdk';
+
+const date = result.output.estimatedDate as EstimatedDate | undefined;
+if (date?.yearRange) {
+  // Quote the range, not a bare year, when confidence is low or medium.
+  console.log(date.rangeLabel ?? `${date.yearRange.from}-${date.yearRange.to}`);
+}
+if (date?.dateSource === 'exif') {
+  // The camera's capture date: date.capturedAt, and a one-year yearRange.
+}
+// date.notAfterYear is a cap from a scan or save date, never the date itself.
+// Treat unknown dateSource values as 'visual'. Results analyzed before 2.1.0
+// have no yearRange; `year` is kept for older clients.
+```
+
+For `moduleOptions.describe.domain: 'insurance'`, `output.describe.domainExtensions` is typed by `InsuranceDescribeExtensions` (`likelyCause`, `affectedComponents`, `recommendedActions: RecommendedAction[]`).
 
 ## Built-in Retry
 
