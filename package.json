@@ -18,7 +18,12 @@
   "pnpm": {
     "overrides": {
       "hono": ">=4.13.16 <5",
-      "@hono/node-server": ">=2.1.6 <3"
+      "@hono/node-server": ">=2.1.6 <3",
+      "cross-spawn": ">=7.1.0 <8",
+      "glob@>=9 <14": ">=14.0.7 <15",
+      "minimatch@>=9 <10": ">=11.0.8 <12",
+      "minimatch@>=10 <11": ">=11.0.8 <12",
+      "minimatch@>=11 <12": ">=11.0.8 <12"
     }
   }
 }
